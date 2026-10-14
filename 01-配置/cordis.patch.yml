@@ -1,0 +1,55 @@
+# DSH profile 补丁层（cordis.patch.yml）——教学版
+#
+# 放置位置：~/.dsh/profiles/<profile 名>/cordis.patch.yml
+# 它是一层"覆盖/开关/追加"：在 bundle 层之后应用，用来改配置、禁用条目、插入新插件。
+#
+# ⚠️ 两条用血换来的规矩（见 04-踩坑笔记/2026-10-09-工作台崩-重复loader-id.md）：
+#   ① 同一个 loader id 全文件只能出现一次 —— 重复会让 App 启动崩溃或把 UI 挂错位置；
+#   ② 插件若已在 package.json 的 dsh.profile.bundles 里声明、且自带 cordis.patch.yml，
+#      就**不要再**在这里 insert 一次 —— 两处叠加即炸。
+# 所以下面的写法是"能用 id 覆盖的，就不 insert"。
+
+# ── 外观 ────────────────────────────────────────────────────────────────
+- id: ui-theme
+  config:
+    preference: light          # dark 则换成 "dark"
+
+# ── 默认模型 ────────────────────────────────────────────────────────────
+# 想让所有新会话默认走某个模型/推理强度，改这里（模型名以你账号可用为准）
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: high
+
+# ── 对话显示 ────────────────────────────────────────────────────────────
+- id: ui-chat
+  config:
+    transcriptView: standard   # 轨迹视图风格
+    performanceUsage: detailed # 用量展示得更细
+
+# ── 时区（改成你自己的） ─────────────────────────────────────────────────
+- id: time-context
+  config:
+    timeZone: Asia/Shanghai
+
+# ── 关掉 office 套件的匿名遥测 ───────────────────────────────────────────
+- id: univer
+  config:
+    telemetry: false
+
+# ── 追加一个"自带补丁"的本地插件（本学习包里的例子） ──────────────────────
+# 这是**insert**（因为该插件不在 bundles 列表里）。
+# 插件本体在 02-插件/dsh-mention-filter/，装法：
+#   ln -s <学习包>/02-插件/dsh-mention-filter ~/.dsh/profiles/<profile>/node_modules/dsh-mention-filter
+- insert:
+    - id: mention-filter
+      name: dsh-mention-filter
+
+# ── 被本学习包刻意去掉的东西 ─────────────────────────────────────────────
+# 皮肤相关的条目（ui-skin-* / dsh-skin-market / @smalltailqwq/... / @leon___/...）
+# 全部删除，原因：皮肤属于个人审美，且皮肤市场插件曾按"禁用名单"往本文件追加重复 id，
+# 正是上面第 ① 条那个事故的肇事者。
+#
+# 另外删掉了两条纯记账条目（ui-settings-general 的欢迎提示版本、ui-settings-account 的
+# 引导进度）—— 它们只记录"我引导到哪一步了"，对别人没有意义。

@@ -1,0 +1,6 @@
+# dsh-session-reaper bundle layer：把清理插件行插入 profile 组合。
+# 与 @dely0/dsh-personal-workbench 的 cordis.patch.yml 同形。
+- insert:
+    - id: session-reaper
+      name: 'dsh-session-reaper'
+      config: {}

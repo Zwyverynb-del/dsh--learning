@@ -1,0 +1,35 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@dely0/dsh-personal-workbench": "1.16.2",
+    "dsh-context": "0.66.1",
+    "dsh-file-convert": "0.4.6",
+    "dsh-library": "0.2.19",
+    "dsh-univer-office": "0.3.7",
+    "dsh-whale-widget": "0.3.18",
+    "dsh-session-reaper": "file:./plugins/dsh-session-reaper",
+    "dsh-huadong-bianzuqi": "file:./plugins/dsh-huadong-bianzuqi",
+    "gal-view": "file:./plugins/gal-view"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-experimental-agent-team-profile",
+        "@deepseek-ai/dsh-experimental-auto-review",
+        "@deepseek-ai/dsh-experimental-voice-input-bundle",
+        "@deepseek-ai/dsh-experimental-schedule-bundle",
+        "@dely0/dsh-personal-workbench",
+        "dsh-context",
+        "dsh-library",
+        "dsh-file-convert",
+        "dsh-univer-office",
+        "dsh-whale-widget",
+        "dsh-session-reaper",
+        "dsh-huadong-bianzuqi"
+      ]
+    }
+  }
+}

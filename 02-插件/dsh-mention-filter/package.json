@@ -1,0 +1,16 @@
+{
+  "name": "dsh-mention-filter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "@ 引用下拉过滤：隐藏已归档会话与子代理子会话（App 版 asar 里那个宿主补丁的插件形态替代品）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
